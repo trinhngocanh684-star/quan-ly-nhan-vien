@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmployeePro | Modern Employee Management</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Employee<span>Pro</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-users"></i> Nhân viên</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Thống kê</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Cài đặt</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm nhân viên...">
+                </div>
+                <div class="user-profile">
+                    <button id="addEmployeeBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Thêm nhân viên
+                    </button>
+                </div>
+            </header>
+
+            <section class="content-header">
+                <h2>Danh sách nhân viên</h2>
+                <p>Quản lý các thành viên trong nhóm và thông tin của họ.</p>
+            </section>
+
+            <div class="table-container">
+                <table id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Chức vụ</th>
+                            <th>Phòng ban</th>
+                            <th>Lương</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeList">
+                        <!-- Danh sách nhân viên sẽ được chèn vào đây bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hộp thoại Modal để Thêm/Sửa nhân viên -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm nhân viên mới</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="employeeForm">
+                <input type="hidden" id="employeeId">
+                <div class="form-group">
+                    <label for="name">Họ và tên</label>
+                    <input type="text" id="name" required placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                    <label for="email">Địa chỉ Email</label>
+                    <input type="email" id="email" required placeholder="vana@example.com">
+                </div>
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="position">Chức vụ</label>
+                        <input type="text" id="position" required placeholder="Lập trình viên">
+                    </div>
+                    <div class="col">
+                        <label for="department">Phòng ban</label>
+                        <input type="text" id="department" required placeholder="Kỹ thuật">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="salary">Mức lương ($)</label>
+                    <input type="number" id="salary" required placeholder="1500">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Lưu nhân viên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thông báo nổi (Toast Notification) -->
+    <div id="toast" class="toast"></div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
